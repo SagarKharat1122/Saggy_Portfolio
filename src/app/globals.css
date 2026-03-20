@@ -1,0 +1,188 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Design tokens ─────────────────────────────────── */
+:root {
+  --nb:  #00d4ff;   /* neon blue     */
+  --np:  #bf5fff;   /* neon purple   */
+  --nk:  #ff2d78;   /* neon pink     */
+  --ng:  #00ff9d;   /* neon green    */
+  --d9:  #020408;   /* darkest bg    */
+  --d8:  #060d14;
+  --d7:  #0a1628;
+  --d6:  #0f1f38;
+}
+
+/* ── Base ───────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--d9);
+  color: #e2e8f0;
+  font-family: 'Rajdhani', sans-serif;
+  overflow-x: hidden;
+  cursor: none;
+}
+@media (max-width: 768px) {
+  body { cursor: auto; }
+}
+
+/* ── Scrollbar ──────────────────────────────────────── */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--d8); }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--nb), var(--np));
+  border-radius: 2px;
+}
+
+/* ── Custom cursor ──────────────────────────────────── */
+.c-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--nb);
+  position: fixed; pointer-events: none; z-index: 99999;
+  box-shadow: 0 0 12px var(--nb), 0 0 24px var(--nb);
+  transform: translate(-50%,-50%);
+  transition: transform .08s ease;
+}
+.c-ring {
+  width: 38px; height: 38px; border-radius: 50%;
+  border: 1px solid rgba(0,212,255,.45);
+  position: fixed; pointer-events: none; z-index: 99998;
+  transform: translate(-50%,-50%);
+  transition: transform .15s ease, width .2s, height .2s, border-color .2s, background .2s;
+}
+.c-ring.hov {
+  width: 58px; height: 58px;
+  border-color: var(--np);
+  background: rgba(191,95,255,.06);
+}
+
+/* ── Glass morphism ─────────────────────────────────── */
+.glass {
+  background: rgba(10,22,40,.55);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(0,212,255,.1);
+}
+.glass-dark {
+  background: rgba(4,9,18,.8);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(0,212,255,.12);
+}
+
+/* ── Neon text ──────────────────────────────────────── */
+.nt-blue  { color: var(--nb); text-shadow: 0 0 8px rgba(0,212,255,.7), 0 0 20px rgba(0,212,255,.3); }
+.nt-purp  { color: var(--np); text-shadow: 0 0 8px rgba(191,95,255,.7), 0 0 20px rgba(191,95,255,.3); }
+.nt-grad  {
+  background: linear-gradient(135deg, var(--nb) 0%, var(--np) 50%, var(--nk) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+  background-size: 200% 200%;
+  animation: grad-shift 5s ease infinite;
+}
+
+/* ── Borders ────────────────────────────────────────── */
+.nb-blue  { border: 1px solid rgba(0,212,255,.35); box-shadow: 0 0 14px rgba(0,212,255,.1), inset 0 0 14px rgba(0,212,255,.04); }
+.nb-purp  { border: 1px solid rgba(191,95,255,.35); box-shadow: 0 0 14px rgba(191,95,255,.1), inset 0 0 14px rgba(191,95,255,.04); }
+
+/* ── Cyber grid bg ──────────────────────────────────── */
+.cyber-grid {
+  background-image:
+    linear-gradient(rgba(0,212,255,.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,212,255,.025) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* ── Clip shapes ────────────────────────────────────── */
+.clip-hex { clip-path: polygon(50% 0%,95% 25%,95% 75%,50% 100%,5% 75%,5% 25%); }
+.clip-tl  { clip-path: polygon(12px 0%,100% 0%,100% 100%,0% 100%,0% 12px); }
+.clip-br  { clip-path: polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%); }
+.clip-both { clip-path: polygon(12px 0%,100% 0%,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px); }
+.clip-cyber { clip-path: polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,20px 100%,0 calc(100% - 20px)); }
+
+/* ── Card hover ─────────────────────────────────────── */
+.card-lift {
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.card-lift:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 24px 60px rgba(0,212,255,.15), 0 0 30px rgba(191,95,255,.08);
+}
+
+/* ── Skill bar ──────────────────────────────────────── */
+.skill-fill {
+  background: linear-gradient(90deg, var(--nb), var(--np));
+  box-shadow: 0 0 10px rgba(0,212,255,.5);
+  transition: width 1.4s cubic-bezier(.4,0,.2,1);
+}
+
+/* ── Timeline ───────────────────────────────────────── */
+.tl-line { background: linear-gradient(180deg, var(--nb), var(--np), var(--nk)); }
+
+/* ── Keyframes ──────────────────────────────────────── */
+@keyframes grad-shift {
+  0%,100% { background-position: 0% 50%; }
+  50%      { background-position: 100% 50%; }
+}
+@keyframes scan {
+  0%   { top: -2px; }
+  100% { top: 100%; }
+}
+@keyframes float {
+  0%,100% { transform: translateY(0px) rotate(0deg); }
+  33%     { transform: translateY(-14px) rotate(2deg); }
+  66%     { transform: translateY(-7px) rotate(-2deg); }
+}
+@keyframes blink {
+  0%,100% { opacity: 1; }
+  50%     { opacity: 0; }
+}
+
+/* ── Shimmer loader ─────────────────────────────────── */
+.shimmer {
+  background: linear-gradient(90deg,transparent 0%,rgba(0,212,255,.08) 50%,transparent 100%);
+  background-size: 200% 100%;
+  animation: shimmer-move 2s infinite;
+}
+@keyframes shimmer-move {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+
+/* ── Typing cursor ──────────────────────────────────── */
+.type-cur {
+  display: inline-block; width: 2px; height: 1.1em;
+  background: var(--nb);
+  animation: blink 0.75s step-end infinite;
+  vertical-align: text-bottom; margin-left: 2px;
+}
+
+/* ── Section scan line ──────────────────────────────── */
+.scanline-wrap { position: relative; overflow: hidden; }
+.scanline-wrap::after {
+  content: ''; position: absolute; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--nb), transparent);
+  animation: scan 5s linear infinite;
+  pointer-events: none; z-index: 10;
+}
+
+/* ── Chatbot ────────────────────────────────────────── */
+.chat-msg-user { background: rgba(0,212,255,.12); border-left: 2px solid var(--nb); }
+.chat-msg-bot  { background: rgba(191,95,255,.1);  border-left: 2px solid var(--np); }
+
+/* ── Section number watermark ───────────────────────── */
+.sec-num {
+  font-family: 'Orbitron', monospace;
+  font-size: clamp(5rem,12vw,10rem);
+  font-weight: 900;
+  color: rgba(0,212,255,.04);
+  position: absolute;
+  top: 0; right: 0;
+  line-height: 1;
+  user-select: none;
+  pointer-events: none;
+}
